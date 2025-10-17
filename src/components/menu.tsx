@@ -86,11 +86,10 @@ export interface DrawerMenuProps {
   maxWidth?: string
 }
 
-// Animation variants
 const menuVariants = {
-  initial: { x: -20, opacity: 0 },
-  animate: { x: 0, opacity: 1 },
-  exit: { x: 20, opacity: 0 }
+  initial: { opacity: 0, x: 10 },
+  animate: { opacity: 1, x: 0 },
+  exit: { opacity: 0, x: -10 }
 }
 
 // Reusable MenuItem Component
@@ -140,7 +139,7 @@ const MenuLevelComponent: React.FC<MenuLevelComponentProps> = ({
       initial="initial"
       animate="animate"
       exit="exit"
-      transition={{ duration: 0.15, ease: "easeInOut" }}
+      transition={{ duration: 0.08, ease: "easeOut" }}
     >
       <DrawerHeader className="pb-4">
         <div className="flex items-center gap-3">
@@ -156,7 +155,7 @@ const MenuLevelComponent: React.FC<MenuLevelComponentProps> = ({
             </Button>
           )}
           {showBackButton ? (
-            <DrawerTitle className="text-base font-medium">Back</DrawerTitle>
+            <DrawerTitle className="text-base font-medium">{level.title}</DrawerTitle>
           ) : (
             <VisuallyHidden>
               <DrawerTitle>{level.title}</DrawerTitle>
@@ -221,20 +220,14 @@ export function DrawerMenu({
         </Button>
       </DrawerTrigger>
       <DrawerContent className="lg:mx-10 mx-5">
-        <motion.div 
-          className={`mx-auto w-full ${maxWidth}`}
-          layout
-          transition={{ duration: 0.15, ease: "easeInOut" }}
-        >
-          <AnimatePresence mode="wait">
+        <div className={`mx-auto w-full ${maxWidth}`}>
             <MenuLevelComponent
               level={currentLevel}
               onNavigate={handleItemClick}
               onBack={handleBack}
               showBackButton={navigationStack.length > 1}
             />
-          </AnimatePresence>
-        </motion.div>
+        </div>
       </DrawerContent>
     </Drawer>
   )
